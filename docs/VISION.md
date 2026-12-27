@@ -144,3 +144,8 @@ Folded the same day: the proposal became this file and the design became `docs/D
 ### 2026-11-09
 
 - Created from a reading of the kernel, the proofs, and the host, and from the stated goal: an event-oriented network of VMs running verifiable programs that include deterministic and non-deterministic compute.
+
+## Research direction · programs improving programs
+
+A program can submit a cheaper version of itself to another machine. The recipient needs to know which observation survives and be able to check that claim locally. The first experiment is a synthesizer that rewrites balance programs, including code presented as data. Its own search policy remains replaceable while the acceptance theorem stays fixed. This experiment adds no network trust assumption.
+See [verified transformations](TRANSFORMS.md).

@@ -1,6 +1,6 @@
 # Kernel
 
-One Lean package with three libraries, and the host that calls it.
+One Lean package with three default libraries and an optional transformation library, and the host that calls it.
 
 - `Reflect` is the language and its proofs. A program is a data value, and
   one closed term of the language interprets programs given as data.
@@ -343,3 +343,8 @@ specification by example that `Check.lean` runs.
 The first kernel, `Circular`, proved the interpreter theorem for quote-free
 programs with a Mogensen–Scott encoding. `Reflect` replaced it. It is in git at
 `8b23867` and earlier.
+
+## Optional transformation checks
+
+Use the independent Lean checker to validate a proposed change and audit its observation boundary.
+See [verified transformations](../docs/TRANSFORMS.md).

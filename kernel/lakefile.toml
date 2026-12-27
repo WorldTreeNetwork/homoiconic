@@ -18,3 +18,10 @@ root = "Bench"
 [[lean_exe]]
 name = "reflectCostBench"
 root = "CostBench"
+
+[[lean_lib]]
+name = "Transform"
+
+[[lean_exe]]
+name = "transformCheck"
+root = "TransformCheck"

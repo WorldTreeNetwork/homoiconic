@@ -12,7 +12,7 @@ def rest p =
     [a, ...more] -> first more
 
 def isDigit c = case less c '0'
-  0 -> less c (add '9' 1)
+  0 -> less c 58
   _ -> 0
 
 def skip text =

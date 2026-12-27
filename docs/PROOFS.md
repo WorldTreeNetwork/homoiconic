@@ -589,3 +589,8 @@ from the start (vision stage 5: P13 and P14). One program
 now runs in a Cloud Hypervisor image with no operating system; the image has
 no network device yet (`add-unikernel-net`). Signatures, garbage collection and a store shared between machines are
 not started.
+
+## Transformation proofs
+
+TransformContract.lean audits the balance quotient, program receipts, history composition, digit classifier and machine observations.
+See [verified transformations](TRANSFORMS.md).

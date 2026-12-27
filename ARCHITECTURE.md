@@ -114,3 +114,8 @@ A second image, `unikernel/out/reflect-net.elf` (`unikernel/build-net.sh`), keep
 - `add-space-budget`: folded. A space limit in cells beside the step budget: `Reflect.runSpace`, a ledger of cells made with the cells held counted by the runtime when it is spent, `runTurn` for every driver's machine run, the outcome `no result within <n> cells` and the reply `81 07`, `space` on `reflect_run`, `reflect_run_bytes`, `reflect_interp` and `reflect_reply_bytes`, `reflect.space` on the network image and a third word at boot. The requirements are in `openspec/specs/bytecode-machine/spec.md`, `openspec/specs/wire-bytes/spec.md`, `openspec/specs/zig-host/spec.md`, `openspec/specs/unikernel-image/spec.md` and `openspec/specs/unikernel-net/spec.md`; the change is `openspec/changes/archive/2026-11-24-add-space-budget/`. The direction was the orchestrator's and is Duke's to confirm; the change says how to take it out.
 
 The partition is the landed artifact those changes cite. This kernel does not add a Zig host or a C ABI. The host landing is the call above.
+
+## Optional verified transformations
+
+The Transform library depends on Reflect in one direction. Search tools can propose code as data. They have no role in accepting their own proposals.
+See [verified transformations](docs/TRANSFORMS.md).
