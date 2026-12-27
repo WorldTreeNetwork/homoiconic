@@ -1,5 +1,14 @@
 # Project Instructions for AI Agents
 
+## Repository authorization
+
+This repository opts into the **team-maintainer** profile. For requested
+work, run the relevant checks, close completed Beads, commit scoped changes,
+run `bd dolt push` and push the working branch to `origin` without asking
+for separate approval. Verify the result. This opt-in supersedes the
+conservative defaults in the generated guidance below. Respect explicit
+user restrictions, preserve unrelated edits and never force-push.
+
 This file provides instructions and context for AI coding agents working on this project.
 
 <!-- BEGIN BEADS INTEGRATION v:1 profile:minimal hash:1105d646 -->

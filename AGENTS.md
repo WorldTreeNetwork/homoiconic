@@ -1,5 +1,14 @@
 # Agent Instructions
 
+## Repository authorization
+
+This repository opts into the **team-maintainer** profile. For requested
+work, run the relevant checks, close completed Beads, commit scoped changes,
+run `bd dolt push` and push the working branch to `origin` without asking
+for separate approval. Verify the result. This opt-in supersedes the
+conservative defaults in the generated guidance below. Respect explicit
+user restrictions, preserve unrelated edits and never force-push.
+
 This project uses **bd** (beads) for issue tracking. Run `bd prime` for full workflow context.
 
 > **Architecture in one line:** Issues live in a local Dolt database
