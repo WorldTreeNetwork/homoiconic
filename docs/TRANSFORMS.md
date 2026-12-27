@@ -77,3 +77,37 @@ Let a metaprogram examine its own quoted implementation and propose a
 cheaper successor. Require the same report on each use and keep the old
 implementation available for replay. Any proposal to alter what counts
 as an answer needs its own observation, witnesses and proof.
+
+## From checking an answer to proving the producer
+
+[Transform.Fused](../kernel/Transform/Fused.lean) proves a result about
+the actual Reflect program. For any finite chain of additions and
+saturating subtractions on naturals, the fused guest applied to the
+specified inference function and exact program quote returns the
+canonical report. For each input there is a fuel threshold. At and
+above it the modeled machine halts with exactly that report. Below it
+the run cannot halt. The threshold need not be uniform.
+
+The proof factors out the code for a single update. A candidate in
+the same enclosing program can use `synth_with` and `priced_with` after
+proving `Updates` for its own step. The MetaCoding lab uses this interface
+to check a generated implementation. No search procedure is trusted.
+
+From `kernel/` run
+
+```sh
+lake build Transform Surface
+lake env lean -DwarningAsError=true TransformGuestContract.lean
+```
+
+The contract reads [the guest](../examples/condense-fused.hom) and
+checks equality with the proved syntax tree. This executable check
+leaves the parser outside the proof. All 1,555 chains of length zero
+through four with amounts zero through two finish within 745 fuel.
+Extending the maximal example by one addition requires 872. These are
+measurements for the bare guest. A driver that wraps it pays extra.
+
+A multiply-by-one input illustrates why the grammar check matters. The
+guest treats the unfamiliar opcode as a withdrawal and returns a
+plausible report. The independent checker refuses it for that source.
+Keep checking the input domain even when the producer has a proof.

@@ -594,3 +594,7 @@ not started.
 
 TransformContract.lean audits the balance quotient, program receipts, history composition, digit classifier and machine observations.
 See [verified transformations](TRANSFORMS.md).
+
+[Transform.Fused](../kernel/Transform/Fused.lean) proves exact synthesis and
+a per-input halting threshold for the fused guest. See the [replay and
+scope](TRANSFORMS.md#from-checking-an-answer-to-proving-the-producer).
