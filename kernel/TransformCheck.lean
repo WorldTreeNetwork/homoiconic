@@ -23,9 +23,12 @@ private def check (source : String) : Except String Unit := do
   unless (certify a (reify (program b))).isSome &&
       History.first (a ++ [.sub 5]) 4 == some 4 &&
       History.first (b ++ [.sub 5]) 4 == some 3 do throw "lost continuation witness"
-  let [_, tail] := source.splitOn "def isDigit c = " | throw "missing unique isDigit"
-  let some body := (tail.splitOn "\n\n").head? | throw "missing body"
-  let classifier ← Surface.read ("fn c -> " ++ body ++ "\n").toUTF8
+  let (toks, line, col) ← Surface.Read.lex source.toUTF8
+  let expr ← Surface.Read.parse toks line col
+  let names := Surface.Read.runNames expr
+  unless names.count "isDigit" == 1 do throw "missing unique isDigit"
+  let (defs, _) ← Surface.Read.trRun {ctx := [], outer := none} [] expr
+  let some classifier := defs[names.idxOf "isDigit"]? | throw "missing classifier"
   unless Digit.certify Digit.original classifier &&
     Data.same (reify classifier) (reify Digit.lowerFirst) &&
     !Digit.certify Digit.original Digit.allowsColon do throw "classifier proof mismatch"
@@ -36,5 +39,10 @@ private def check (source : String) : Except String Unit := do
     throw s!"calculator result or measured charge changed ({cost})"
 
 def main : IO Unit := do
-  IO.ofExcept (check (← IO.FS.readFile "../examples/calc.hom"))
+  let source ← IO.FS.readFile "../examples/calc.hom"
+  IO.ofExcept (check source)
+  let mutant := source.replace "def isDigit c = case less c '0'"
+    "def  isDigit c = case less c 47 ; def isDigit c = case less c '0'"
+  let .error "classifier proof mismatch" := check mutant |
+    throw (IO.userError "failed to catch a changed classifier hidden behind a comment")
   IO.println "PASS receipts, continuation witness, classifier and calculator (7372 fuel)"
